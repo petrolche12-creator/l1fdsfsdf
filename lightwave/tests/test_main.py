@@ -1,7 +1,7 @@
 import unittest
 from unittest.mock import patch
 
-from lightwave.main import inspect_target, normalize_host, resolve_addresses
+from lightwave.safe_inspector import inspect_target, normalize_host, resolve_addresses
 
 
 class NormalizeHostTests(unittest.TestCase):
@@ -23,7 +23,7 @@ class NormalizeHostTests(unittest.TestCase):
 
 
 class ResolveTests(unittest.TestCase):
-    @patch("lightwave.main.socket.getaddrinfo")
+    @patch("lightwave.safe_inspector.socket.getaddrinfo")
     def test_deduplicates_addresses(self, getaddrinfo):
         getaddrinfo.return_value = [
             (2, 1, 6, "", ("203.0.113.5", 443)),
@@ -31,8 +31,8 @@ class ResolveTests(unittest.TestCase):
         ]
         self.assertEqual(resolve_addresses("example.com"), ["203.0.113.5"])
 
-    @patch("lightwave.main.inspect_tls")
-    @patch("lightwave.main.resolve_addresses", return_value=["127.0.0.1"])
+    @patch("lightwave.safe_inspector.inspect_tls")
+    @patch("lightwave.safe_inspector.resolve_addresses", return_value=["127.0.0.1"])
     def test_private_ip_never_connects(self, _resolve, inspect_tls):
         report = inspect_target("localhost")
         inspect_tls.assert_not_called()

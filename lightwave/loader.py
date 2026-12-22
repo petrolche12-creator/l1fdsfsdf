@@ -1,7 +1,7 @@
 """Safe, working launcher menu for the extracted Lightwave project."""
 from __future__ import annotations
 
-from lightwave.main import inspect_target, print_report
+from lightwave.safe_inspector import inspect_target, print_report
 
 
 def start() -> None:

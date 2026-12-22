@@ -1,1 +1,3 @@
-# Uses only the Python standard library. No pip installation is required.
+# The supported launcher uses only Python's standard library.
+# The archived legacy modules had external and credential-dependent integrations;
+# they are intentionally not imported by the safe launcher.
